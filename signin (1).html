@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="signin.css">
+    <title>Sign in page</title>
+    
+</head>
+<body>
+    <div class="panel1">
+        <h1>Welcome</h1>
+        <h3>Sign in To Access Your Account</h3>
+    </div>
+    <div class="pane12">
+        <img src="SKlogo.jpeg" alt="" width="100px">
+        <br>
+        <form action="">
+            <input type="text" name="" id="uname" placeholder="Username" required>
+            <input type="password" name="" id="pass" placeholder="Password" required>
+        </form>
+        <button id="signinbtn">Sign In</button>
+        <p id="errormessage" style="height: 20px;"></p>
+        <p id="showpass">Show Password</p>
+        <p>Forgot Password?</p>
+        <p>Don't have an account? Sign Up</p>
+    </div>
+    <script>
+        var defuname = "Kabert";
+        var defpass = "love123";
+        
+        var showpass = document.getElementById("showpass");
+        var errormessage = document.getElementById("errormessage");
+        var p = document.getElementById("pass");
+        var u = document.getElementById("uname");
+        var signinbtn = document.getElementById("signinbtn");
+        
+        showpass.addEventListener("click", ()=>{
+            if(p.type == "password"){
+                p.type = "text";
+                showpass.innerHTML = "Hide Password";
+            } else {
+                p.type = "password";
+                showpass.innerHTML = "Show Password";
+            }
+        });
+        signinbtn.addEventListener("click", ()=>{
+            var uname = document.getElementById("uname").value;
+            var pass = document.getElementById("pass").value;
+
+            if(uname === defuname && pass === defpass){ 
+                window.location.href = "Dashborad.html"; 
+            }else{
+                errormessage.innerHTML = "Invalid username or password";
+                errormessage.style.color = "red";
+                p.style.borderColor = "red";
+                u.style.borderColor = "red";
+
+                setTimeout(()=>{
+                    errormessage.innerHTML = "";
+                    p.style.borderColor = "#ddd";
+                    u.style.borderColor = "#ddd";
+                }, 3000);
+            }
+        });
+        
+    </script>
+</body>
+</html>
